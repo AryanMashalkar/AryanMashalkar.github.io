@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aryan Mashalkar — terminal</title>
+<meta name="description" content="Aryan Mashalkar — I build systems that have to survive contact with reality. Agents, applied ML, and backends that hold up under a test suite.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B1016">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aryan Mashalkar — terminal">
+<meta property="og:description" content="An interactive terminal portfolio. Type `projects` to start.">
+<meta property="og:url" content="https://aryanmashalkar.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<canvas id="rain" aria-hidden="true"></canvas>
+<div class="crt" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<!-- ============================ TERMINAL ============================ -->
+<main id="term-view">
+  <div class="window" id="window">
+    <header class="titlebar">
+      <div class="dots" aria-hidden="true"><i class="r"></i><i class="y"></i><i class="g"></i></div>
+      <div class="title">aryan@portfolio &nbsp;—&nbsp; zsh &nbsp;—&nbsp; 96&times;32</div>
+      <button id="to-plain" class="ghost-btn" type="button" title="Switch to a plain, readable page">
+        plain&nbsp;view
+      </button>
+    </header>
+
+    <div class="screen" id="screen" tabindex="-1">
+      <div id="output" aria-live="polite" aria-atomic="false"></div>
+
+      <div class="inputline" id="inputline" hidden>
+        <span class="prompt" aria-hidden="true"><span class="u">aryan</span><span class="p">@</span><span class="h">portfolio</span><span class="c">:</span><span class="w">~</span><span class="d">$</span></span>
+        <span class="editor">
+          <span id="typed"></span><span class="caret" id="caret"></span><span id="ghost" class="ghost"></span>
+        </span>
+        <input id="cmd" autocomplete="off" autocapitalize="off" autocorrect="off"
+               spellcheck="false" aria-label="Terminal command input">
+      </div>
+    </div>
+
+    <nav class="quickbar" id="quickbar" aria-label="Quick commands"></nav>
+  </div>
+
+  <p class="hint" id="hint">
+    type <b>help</b> &nbsp;·&nbsp; <b>Tab</b> completes &nbsp;·&nbsp; <b>&uarr;</b> history
+  </p>
+</main>
+
+<!-- ============================ PLAIN VIEW ============================ -->
+<div id="plain-view" hidden>
+  <button id="to-term" class="ghost-btn floating" type="button">&lt;/&gt; terminal&nbsp;view</button>
+  <div class="doc" id="doc"></div>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>
