@@ -16,6 +16,7 @@ const mix=a=>{a=[...a];for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)
 function btn(txt,fn,cls){const b=el('button',txt,cls);b.onclick=fn;return b}
 function home(){m.replaceChildren(el('h1',L('पढाई साथी','पढ़ाई साथी')),el('small',L('बालभारती धड्यांनुसार सराव · सर्व विषय','बालभारती के पाठों के अनुसार अभ्यास · सभी विषय')));
  const lr=el('div',null,'row');for(const [k,t] of [['mr','मराठी'],['hi','हिन्दी']])lr.append(btn(t,()=>setLang(k),k==lang?'on':''));m.append(lr,el('p'));
+ if(location.protocol.startsWith('http'))m.append(btn('🧊 '+L('३D वर्ग आणि शिक्षक','3D कक्षा और शिक्षक'),()=>location.href='3d.html','on'),el('p'));
  const r=el('div',null,'row');r.style.flexWrap='wrap';for(const s of [3,4,5,6,7,8,9])r.append(btn(L('इयत्ता ','कक्षा ')+N(s),()=>{std=s;home()},s==std?'on':''));m.append(r);
  const sr=el('div',null,'row');sr.style.flexWrap='wrap';sr.style.marginTop='10px';const books=SUB[lang][std];if(sub!='math'&&!books.some(b=>b.code==sub))sub='math';
  for(const [k,t] of [['math',L('गणित','गणित')],...books.map(b=>[b.code,b.name])])sr.append(btn(t,()=>{sub=k;home()},k==sub?'on':''));m.append(el('h2',L('विषय','विषय')),sr);
